@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Idea, Question } from "../../lib/db";
+import { Button, Card, PageTitle } from "../../components/ui";
 
 type Type = "TALK" | "IDEA" | null;
 
@@ -31,14 +32,18 @@ export default function NewDate() {
   if (!type) {
     return (
       <div className="space-y-5">
-        <h1 className="text-2xl font-semibold">Яке побачення сьогодні?</h1>
-        <button onClick={() => setType("TALK")} className="block w-full rounded-2xl bg-white p-6 text-left ring-1 ring-rose-100 hover:shadow-md">
-          <div className="text-xl font-medium">💬 Розмова</div>
-          <p className="mt-1 text-stone-500">Питання одне до одного — щоб поговорити по-справжньому.</p>
+        <PageTitle>Яке побачення сьогодні?</PageTitle>
+        <button onClick={() => setType("TALK")} className="block w-full text-left">
+          <Card interactive className="p-6">
+            <div className="text-xl font-medium">💬 Розмова</div>
+            <p className="mt-1 text-ink-2">Питання одне до одного — щоб поговорити по-справжньому.</p>
+          </Card>
         </button>
-        <button onClick={() => setType("IDEA")} className="block w-full rounded-2xl bg-white p-6 text-left ring-1 ring-rose-100 hover:shadow-md">
-          <div className="text-xl font-medium">💡 Ідея</div>
-          <p className="mt-1 text-stone-500">Кілька ідей, як провести час — оберіть одну й реалізуйте.</p>
+        <button onClick={() => setType("IDEA")} className="block w-full text-left">
+          <Card interactive className="p-6">
+            <div className="text-xl font-medium">💡 Ідея</div>
+            <p className="mt-1 text-ink-2">Кілька ідей, як провести час — оберіть одну й реалізуйте.</p>
+          </Card>
         </button>
       </div>
     );
@@ -46,38 +51,42 @@ export default function NewDate() {
 
   return (
     <div className="space-y-5">
-      <button onClick={() => setType(null)} className="text-sm text-stone-500 hover:underline">← Інший тип</button>
+      <button onClick={() => setType(null)} className="inline-flex min-h-11 items-center text-sm text-accent-strong hover:underline">← Інший тип</button>
       {type === "TALK" ? (
         <>
-          <h1 className="text-2xl font-semibold">Питання для розмови</h1>
+          <PageTitle>Питання для розмови</PageTitle>
           <ol className="space-y-3">
             {questions.map((q, i) => (
-              <li key={q.id} className="rounded-2xl bg-white p-4 ring-1 ring-rose-100">
-                <span className="mr-2 font-semibold text-rose-500">{i + 1}.</span>{q.text}
-                <div className="mt-1 text-xs text-stone-400">{q.category}</div>
+              <li key={q.id}>
+                <Card>
+                  <span className="mr-2 font-semibold text-accent-strong">{i + 1}.</span>{q.text}
+                  <div className="mt-1 text-xs text-ink-3">{q.category}</div>
+                </Card>
               </li>
             ))}
           </ol>
-          <div className="flex gap-3">
-            <button disabled={busy} onClick={() => load("TALK", questions.map((q) => q.id))} className="rounded-full bg-white px-5 py-2 ring-1 ring-rose-200 hover:bg-rose-50">🔀 Інші питання</button>
-            <button disabled={busy || !questions.length} onClick={() => create({ type: "TALK", questionIds: questions.map((q) => q.id) })} className="rounded-full bg-rose-500 px-5 py-2 font-medium text-white hover:bg-rose-600 disabled:opacity-50">Обрати ці питання</button>
+          <div className="flex flex-wrap gap-3">
+            <Button variant="secondary" disabled={busy} onClick={() => load("TALK", questions.map((q) => q.id))}>🔀 Інші питання</Button>
+            <Button disabled={busy || !questions.length} onClick={() => create({ type: "TALK", questionIds: questions.map((q) => q.id) })}>Обрати ці питання</Button>
           </div>
         </>
       ) : (
         <>
-          <h1 className="text-2xl font-semibold">Оберіть ідею</h1>
+          <PageTitle>Оберіть ідею</PageTitle>
           <ul className="space-y-3">
             {ideas.map((i) => (
               <li key={i.id}>
-                <button disabled={busy} onClick={() => create({ type: "IDEA", ideaId: i.id })} className="block w-full rounded-2xl bg-white p-4 text-left ring-1 ring-rose-100 hover:shadow-md disabled:opacity-50">
-                  <div className="font-medium">{i.title}</div>
-                  <div className="text-sm text-stone-500">{i.description}</div>
-                  <div className="mt-1 text-xs text-stone-400">{i.category}</div>
+                <button disabled={busy} onClick={() => create({ type: "IDEA", ideaId: i.id })} className="block w-full text-left disabled:opacity-50">
+                  <Card interactive>
+                    <div className="font-medium">{i.title}</div>
+                    <div className="text-sm text-ink-2">{i.description}</div>
+                    <div className="mt-1 text-xs text-ink-3">{i.category}</div>
+                  </Card>
                 </button>
               </li>
             ))}
           </ul>
-          <button disabled={busy} onClick={() => load("IDEA", ideas.map((i) => i.id))} className="rounded-full bg-white px-5 py-2 ring-1 ring-rose-200 hover:bg-rose-50">🔀 Інші ідеї</button>
+          <Button variant="secondary" disabled={busy} onClick={() => load("IDEA", ideas.map((i) => i.id))}>🔀 Інші ідеї</Button>
         </>
       )}
     </div>

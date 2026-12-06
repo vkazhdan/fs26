@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { db, type DateRow, type Idea, type Question } from "../../../lib/db";
 import DateActions from "../../../components/DateActions";
+import { BackLink, Card, PageTitle } from "../../../components/ui";
 
 export const dynamic = "force-dynamic";
 
@@ -17,20 +17,20 @@ export default async function DatePage({ params }: { params: Promise<{ id: strin
 
   return (
     <div className="space-y-5">
-      <Link href="/" className="text-sm text-stone-500 hover:underline">← Історія</Link>
-      <h1 className="text-2xl font-semibold">{d.type === "TALK" ? "💬" : "💡"} {d.title}</h1>
+      <BackLink href="/">← Історія</BackLink>
+      <PageTitle>{d.type === "TALK" ? "💬" : "💡"} {d.title}</PageTitle>
 
       {idea && (
-        <div className="rounded-2xl bg-white p-4 ring-1 ring-rose-100">
+        <Card>
           <p>{idea.description}</p>
-          <div className="mt-1 text-xs text-stone-400">{idea.category}</div>
-        </div>
+          <div className="mt-1 text-xs text-ink-3">{idea.category}</div>
+        </Card>
       )}
       {questions.length > 0 && (
         <ol className="space-y-3">
           {questions.map((q, i) => (
-            <li key={q.id} className="rounded-2xl bg-white p-4 ring-1 ring-rose-100">
-              <span className="mr-2 font-semibold text-rose-500">{i + 1}.</span>{q.text}
+            <li key={q.id}>
+              <Card><span className="mr-2 font-semibold text-accent-strong">{i + 1}.</span>{q.text}</Card>
             </li>
           ))}
         </ol>
