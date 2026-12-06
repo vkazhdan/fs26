@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Button, Card, Input, Label, Rating, RatingInput, Textarea } from "./ui";
 
 type Props = { id: number; status: "PLANNED" | "DONE"; doneAt: string | null; rating: number | null; review: string | null; photoIds: number[] };
 
@@ -42,11 +43,11 @@ export default function DateActions({ id, status, doneAt, rating: r0, review: rv
   return (
     <div className="space-y-4">
       {done && !editing && (
-        <div className="space-y-3 rounded-2xl bg-white p-4 ring-1 ring-rose-100">
-          <div className="text-sm text-stone-500">Відбулось: {doneAt && new Date(doneAt).toLocaleDateString("uk-UA", { day: "numeric", month: "long", year: "numeric" })}</div>
-          <div className="text-amber-500">{"★".repeat(r0 ?? 0)}{"☆".repeat(5 - (r0 ?? 0))}</div>
+        <Card className="space-y-3">
+          <div className="text-sm text-ink-2">Відбулось: {doneAt && new Date(doneAt).toLocaleDateString("uk-UA", { day: "numeric", month: "long", year: "numeric" })}</div>
+          <Rating value={r0 ?? 0} size="text-xl" />
           {rv0 && <p className="whitespace-pre-wrap">{rv0}</p>}
-        </div>
+        </Card>
       )}
 
       {photoIds.length > 0 && (
@@ -54,45 +55,44 @@ export default function DateActions({ id, status, doneAt, rating: r0, review: rv
           {photoIds.map((pid) => (
             <div key={pid} className="relative">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/api/photos/${pid}`} alt="Фото з побачення" className="aspect-square w-full rounded-xl object-cover" />
-              <button onClick={() => removePhoto(pid)} title="Видалити фото" className="absolute right-1 top-1 rounded-full bg-black/50 px-2 text-white">×</button>
+              <img src={`/api/photos/${pid}`} alt="Фото з побачення" className="aspect-square w-full rounded-glass-sm border border-glass-border object-cover shadow-glass" />
+              <button onClick={() => removePhoto(pid)} title="Видалити фото" aria-label="Видалити фото" className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-black/40 text-white backdrop-blur">×</button>
             </div>
           ))}
         </div>
       )}
 
       {showForm ? (
-        <div className="space-y-4 rounded-2xl bg-white p-4 ring-1 ring-rose-100">
-          <label className="block text-sm">Дата
-            <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="mt-1 block w-full rounded-lg border border-stone-200 p-2" />
-          </label>
+        <Card className="space-y-4">
           <div>
-            <div className="mb-1 text-sm">Наскільки було класно?</div>
-            <div className="flex gap-1 text-3xl">
-              {[1, 2, 3, 4, 5].map((n) => (
-                <button key={n} type="button" onClick={() => setRating(n)} className={n <= rating ? "text-amber-400" : "text-stone-300"}>★</button>
-              ))}
-            </div>
+            <Label>Дата</Label>
+            <Input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
           </div>
-          <label className="block text-sm">Відгук
-            <textarea value={review} onChange={(e) => setReview(e.target.value)} rows={4} placeholder="Як усе пройшло?" className="mt-1 block w-full rounded-lg border border-stone-200 p-2" />
-          </label>
-          <label className="block text-sm">Фото
-            <input type="file" accept="image/*" multiple onChange={(e) => setFiles(Array.from(e.target.files ?? []))} className="mt-1 block w-full text-sm" />
-          </label>
+          <div>
+            <div className="mb-1 text-sm font-medium text-ink-2">Наскільки було класно?</div>
+            <RatingInput value={rating} onChange={setRating} />
+          </div>
+          <div>
+            <Label>Відгук</Label>
+            <Textarea value={review} onChange={(e) => setReview(e.target.value)} rows={4} placeholder="Як усе пройшло?" />
+          </div>
+          <div>
+            <Label>Фото</Label>
+            <input type="file" accept="image/*" multiple onChange={(e) => setFiles(Array.from(e.target.files ?? []))} className="mt-1 block w-full text-sm text-ink-2 file:mr-3 file:min-h-11 file:rounded-xl file:border-0 file:bg-white/70 file:px-4 file:text-sm file:font-medium file:text-accent-strong" />
+          </div>
           <div className="flex gap-3">
-            <button onClick={save} disabled={busy} className="rounded-full bg-rose-500 px-5 py-2 font-medium text-white hover:bg-rose-600 disabled:opacity-50">Зберегти</button>
-            <button onClick={() => { setOpen(false); setEditing(false); }} className="rounded-full px-5 py-2 text-stone-500">Скасувати</button>
+            <Button onClick={save} disabled={busy}>Зберегти</Button>
+            <Button variant="ghost" onClick={() => { setOpen(false); setEditing(false); }}>Скасувати</Button>
           </div>
-        </div>
+        </Card>
       ) : (
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           {done ? (
-            <button onClick={() => setEditing(true)} className="rounded-full bg-white px-5 py-2 ring-1 ring-rose-200 hover:bg-rose-50">Редагувати відгук / додати фото</button>
+            <Button variant="secondary" onClick={() => setEditing(true)}>Редагувати відгук / додати фото</Button>
           ) : (
-            <button onClick={() => setOpen(true)} className="rounded-full bg-rose-500 px-5 py-2 font-medium text-white hover:bg-rose-600">✓ Відмітити виконаним</button>
+            <Button onClick={() => setOpen(true)}>✓ Відмітити виконаним</Button>
           )}
-          <button onClick={remove} className="rounded-full px-5 py-2 text-stone-400 hover:text-red-500">Видалити</button>
+          <Button variant="danger" onClick={remove}>Видалити</Button>
         </div>
       )}
     </div>

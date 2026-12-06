@@ -1,3 +1,42 @@
 @import "tailwindcss";
 
-body { @apply bg-rose-50 text-stone-800; }
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
+
+  --color-accent: #9a8fc4;
+  --color-accent-solid: #5b54a6;
+  --color-accent-solid-hover: #4a4488;
+  --color-accent-strong: #5e5590;
+  --color-accent-soft: #cfc8ea;
+  --color-ink: #33302f;
+  --color-ink-2: #5f5a5a;
+  --color-ink-3: #756f6f;
+  --color-danger: #b4495a;
+  --color-star: #9a8fc4;
+
+  --color-glass: rgb(255 255 255 / 0.45);
+  --color-glass-strong: rgb(255 255 255 / 0.65);
+  --color-glass-border: rgb(255 255 255 / 0.65);
+
+  --radius-glass: 1.625rem;
+  --radius-glass-sm: 1.25rem;
+
+  --shadow-glass: 0 8px 24px rgb(60 50 100 / 0.07), inset 0 1px 0 rgb(255 255 255 / 0.8);
+  --shadow-glass-hover: 0 12px 32px rgb(60 50 100 / 0.12), inset 0 1px 0 rgb(255 255 255 / 0.9);
+}
+
+body {
+  @apply text-ink antialiased;
+  background-color: #eeeaf8;
+  background-image:
+    radial-gradient(42rem 42rem at 100% 0%, #bdb1f0, transparent 62%),
+    radial-gradient(36rem 36rem at 0% 45%, #f2c6da, transparent 62%),
+    radial-gradient(44rem 44rem at 100% 100%, #a9c6f2, transparent 62%),
+    radial-gradient(28rem 28rem at 20% 92%, rgb(247 225 200 / 0.75), transparent 62%);
+  background-attachment: fixed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: 2px;
+}
